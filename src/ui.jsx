@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Star } from 'lucide-react';
 import { ago } from './lib';
+import { cld } from './avatar';
 
 export const grad = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return `linear-gradient(135deg,hsl(${h} 80% 58%),hsl(${(h + 50) % 360} 80% 48%))`; };
 export function AppIcon({ app, size = 64 }) {
@@ -41,7 +42,7 @@ export function AppRow({ app, i = 0 }) {
 export function ReviewItem({ r, showApp }) {
   return (
     <div className="rev">
-      <span className="av">{(r.username || '?')[0].toUpperCase()}</span>
+      <Avatar name={r.username} url={r.avatar_url} size={38} />
       <div><div className="rev-h"><b>@{r.username || 'user'}</b><Stars value={r.rating} size={13} /><small>{ago(r.created_at)}</small></div>
         {showApp && <Link className="rev-app" to={'/app/' + r.app_slug}>{r.app_name}</Link>}
         <p>{r.body}</p></div>
@@ -58,4 +59,10 @@ export function ToastProvider({ children }) {
     setTimeout(() => setL((p) => p.filter((x) => x.id !== id)), 3500);
   }, []);
   return <T.Provider value={show}>{children}<div className="toasts" role="status">{l.map((t) => <div key={t.id} className={'toast ' + t.type}>{t.m}</div>)}</div></T.Provider>;
+}
+
+export function Avatar({ name, url, size = 38 }) {
+  return url
+    ? <img className="av av-img" src={cld(url, size)} alt="" width={size} height={size} loading="lazy" />
+    : <span className="av">{(name || '?')[0].toUpperCase()}</span>;
 }

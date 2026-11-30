@@ -4,6 +4,7 @@ import { supabase } from '../supabase';
 import { useAuth } from '../auth';
 import { useToast, grad } from '../ui';
 import { when } from '../lib';
+import AvatarEditor from '../AvatarEditor';
 import { ChevronRight, LogOut, Star, MessageSquare, Ticket, ShieldCheck, FileText, Info } from 'lucide-react';
 
 export function Auth({ mode }) {
@@ -70,7 +71,7 @@ export function Account() {
   return (
     <div className="zq-account pf">
       <header className="pf-head">
-        <span className="pf-av" style={{ background: grad(name) }}>{(name || '?')[0].toUpperCase()}</span>
+        <AvatarEditor name={name} />
         <div className="pf-id">
           <small className="pf-k">Your profile</small>
           <h1 className="pf-name">@{name}</h1>
