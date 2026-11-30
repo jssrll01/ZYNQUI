@@ -72,3 +72,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 4
 @media(max-width:480px){.logo b{display:none}.hero h1{font-size:26px}}
 @media(min-width:860px){.dnav{display:flex}.tabs{display:none}.page{padding-bottom:40px}.foot{padding-bottom:30px}.stack{grid-template-columns:1fr 1fr}.toasts{bottom:20px}.search{max-width:380px;margin-left:auto}.hero{padding:44px 40px}.hero h1{font-size:40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* zq-lock */
+*{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:pan-x pan-y}
+body{-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none;user-drag:none}
+.btn:active,.chip:active,.stars button:active{transform:none}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
+@media(hover:none){.lift:hover{transform:none;box-shadow:0 1px 2px rgba(15,23,42,.04)}}
+.search input,.search input:focus{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Sparkles, SearchX } from 'lucide-react';
 import { supabase } from '../supabase';
-import { AppRow, AppIcon, Empty, Skeleton } from '../ui';
+import { AppRow, Empty, Skeleton } from '../ui';
 import { clean, when } from '../lib';
 
 export function useApps() {
@@ -20,7 +20,6 @@ export default function Store() {
   const [cat, setCat] = useState('All');
   const cats = useMemo(() => ['All', ...new Set((apps || []).map((a) => a.category))], [apps]);
   const list = (apps || []).filter((a) => cat === 'All' || a.category === cat);
-  const recent = [...(apps || [])].sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0)).slice(0, 4);
   return (
     <>
       <section className="hero"><span className="blob b1" /><span className="blob b2" />
@@ -31,11 +30,6 @@ export default function Store() {
       {err && <div className="notice bad">{err}</div>}
       {apps === null ? <Loading /> : (
         <>
-          <h2 className="sec">Recently updated</h2>
-          <div className="hscroll">{recent.map((a, i) => (
-            <Link key={a.id} to={'/app/' + a.slug} className="tile card lift" style={{ '--i': i }}>
-              <AppIcon app={a} size={72} /><b>{a.name}</b><small>{a.version} · {when(a.updated_at)}</small>
-            </Link>))}</div>
           <h2 className="sec">All apps</h2>
           <div className="chips">{cats.map((c) => <button key={c} className={'chip' + (cat === c ? ' on' : '')} onClick={() => setCat(c)}>{c}</button>)}</div>
           {list.length === 0 ? <Empty icon={SearchX} title="No apps here yet" /> : <div className="stack">{list.map((a, i) => <AppRow key={a.id} app={a} i={i} />)}</div>}
