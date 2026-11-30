@@ -4,9 +4,9 @@ import { ArrowLeft } from 'lucide-react';
 function BackBtn() {
   const nav = useNavigate();
   const loc = useLocation();
-  return <button type="button" className="backbtn" onClick={() => (loc.key !== 'default' ? nav(-1) : nav('/account'))}><ArrowLeft size={18} />Back</button>;
+  return <button type="button" className="iback" aria-label="Back" onClick={() => (loc.key !== 'default' ? nav(-1) : nav('/account'))}><ArrowLeft size={20} /></button>;
 }
-const Page = ({ title, children }) => <article className="doc"><BackBtn /><h1 className="h1">{title}</h1><small className="muted">Last updated: November 30, 2026</small>{children}</article>;
+const Page = ({ title, children }) => <article className="doc"><div className="pghd"><BackBtn /><h1 className="h1">{title}</h1></div><small className="muted">Last updated: November 30, 2026</small>{children}</article>;
 export const About = () => (
   <Page title="About ZYNQUI">
     <p>ZYNQUI builds web apps for shopping, communication, entertainment, business and reading. This store is the one place to find every ZYNQUI app, open it, install it on your phone and tell us what you think.</p>
