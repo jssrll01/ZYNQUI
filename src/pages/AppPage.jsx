@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
-import { ExternalLink, SearchX, Trash2 } from 'lucide-react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, ExternalLink, Flag, SearchX, Trash2 } from 'lucide-react';
 import { supabase } from '../supabase';
 import { useAuth } from '../auth';
 import { AppIcon, Stars, Empty, Skeleton, ReviewItem, useToast } from '../ui';
@@ -51,7 +51,7 @@ export function ReviewBox({ app, onChange }) {
   const avg = total ? (rows.reduce((s, r) => s + r.rating, 0) / total) : 0;
   return (
     <section>
-      <h2 className="sec">Ratings and reviews</h2>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}><h2 className="sec">Ratings and reviews</h2><Link to="/support" state={{ app: app.id }} aria-label={'Report a problem with ' + app.name} title="Report a problem" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 36, height: 36, borderRadius: 12, background: '#fff', border: '1px solid #E6EAF0', color: '#475569' }}><Flag size={17} /></Link></div>
       <div className="card sum">
         <div className="big"><b>{total ? avg.toFixed(1) : '0.0'}</b><Stars value={avg} size={14} /><small>{total} review{total === 1 ? '' : 's'}</small></div>
         <div className="bars">{dist.map((c, i) => <div key={i}><span>{5 - i}</span><i><u style={{ width: (total ? (c / total) * 100 : 0) + '%' }} /></i></div>)}</div>
@@ -73,6 +73,7 @@ export function ReviewBox({ app, onChange }) {
 
 export default function AppPage() {
   const { slug } = useParams();
+  const nav = useNavigate();
   const [app, setApp] = useState(undefined);
   const [more, setMore] = useState(false);
   const load = useCallback(() => supabase.from('apps_view').select('*').eq('slug', slug).maybeSingle().then(({ data }) => setApp(data)), [slug]);
@@ -83,6 +84,7 @@ export default function AppPage() {
   const n = Number(app.rating_avg);
   return (
     <>
+      <button type="button" className="btn" onClick={() => (window.history.length > 1 ? nav(-1) : nav('/'))} aria-label="Back" style={{ width: 40, height: 40, padding: 0, marginBottom: 8 }}><ArrowLeft size={20} /></button>
       <div className="head"><AppIcon app={app} size={96} />
         <div><h1>{app.name}</h1><span className="muted">{app.developer} · {app.category}</span>
           <div className="rate"><Stars value={n} size={15} /><small>{app.rating_count ? n.toFixed(1) + ' (' + app.rating_count + ')' : 'No ratings yet'}</small></div></div></div>
@@ -97,7 +99,6 @@ export default function AppPage() {
         <div><small>Category</small><b>{app.category}</b></div>
       </div>
       <ReviewBox app={app} onChange={load} />
-      <div className="actions"><Link className="btn" to="/support" state={{ app: app.id }}>Report a problem with {app.name}</Link></div>
     </>
   );
 }
