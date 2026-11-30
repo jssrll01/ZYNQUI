@@ -18,6 +18,7 @@ export function Auth({ mode }) {
   const submit = async (e) => {
     e.preventDefault(); setMsg({ t: '', ok: false });
     const email = f.email.trim();
+    if ((reg && !f.username.trim()) || !email || !f.password) return setMsg({ t: 'Fill in all required fields marked with *.' });
     if (reg && !/^[A-Za-z0-9_]{3,24}$/.test(f.username)) return setMsg({ t: 'Username: 3 to 24 letters, numbers or underscores.' });
     if (!/^\S+@\S+\.\S+$/.test(email)) return setMsg({ t: 'Enter a valid email.' });
     if (f.password.length < 8) return setMsg({ t: 'Password must be at least 8 characters.' });
@@ -33,9 +34,9 @@ export function Auth({ mode }) {
     <div className="authbox">
       <h1 className="h1">{reg ? 'Create your account' : 'Welcome back'}</h1>
       <form className="card form" onSubmit={submit}>
-        {reg && <label>Username<input value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} autoCapitalize="none" autoComplete="username" /></label>}
-        <label>Email<input type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} autoComplete="email" /></label>
-        <label>Password<input type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete={reg ? 'new-password' : 'current-password'} /></label>
+        {reg && <label>Username <i className="req">*</i><input required value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} autoCapitalize="none" autoComplete="username" /></label>}
+        <label>Email <i className="req">*</i><input required type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} autoComplete="email" /></label>
+        <label>Password <i className="req">*</i><input required type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete={reg ? 'new-password' : 'current-password'} /></label>
         {msg.t && <div className={'notice ' + (msg.ok ? 'ok' : 'bad')}>{msg.t}</div>}
         <button className="btn primary" disabled={busy}>{busy ? 'Please wait...' : reg ? 'Create account' : 'Sign in'}</button>
         <p className="muted center">{reg ? <>Already registered? <Link to="/login" state={loc.state}>Sign in</Link></> : <>New here? <Link to="/register" state={loc.state}>Create an account</Link></>}</p>
