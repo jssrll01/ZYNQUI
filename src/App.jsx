@@ -9,6 +9,7 @@ import AppPage from './pages/AppPage';
 import Announcements from './pages/Announcements';
 import Support from './pages/Support';
 import { Auth, Account } from './pages/Auth';
+import { MyReviews, MyTickets } from './pages/AccountPages';
 import { About, Privacy, Terms } from './pages/Info';
 
 function Shell() {
@@ -36,6 +37,8 @@ function Shell() {
           <Route path="/login" element={<Auth mode="login" />} />
           <Route path="/register" element={<Auth mode="register" />} />
           <Route path="/account" element={user ? <Account /> : <Navigate to="/login" />} />
+          <Route path="/account/reviews" element={user ? <MyReviews /> : <Navigate to="/login" />} />
+          <Route path="/account/tickets" element={user ? <MyTickets /> : <Navigate to="/login" />} />
           <Route path="/about" element={<About />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />

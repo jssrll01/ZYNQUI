@@ -99,3 +99,9 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
 .acct-links .card{display:grid;justify-items:center;gap:6px;padding:16px 6px;text-decoration:none;color:var(--a);font-weight:600;font-size:14px}
 .acct-err{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;margin-top:14px}
 .acct-out{width:100%;margin-top:22px;display:flex;justify-content:center;align-items:center;gap:8px}
+
+/* zq-acct-btn */
+.acct-btns{margin-top:16px;grid-template-columns:1fr!important}
+.acct-btn{display:flex;align-items:center;gap:12px;padding:16px;text-decoration:none;color:var(--a);font-weight:700;font-size:15px}
+.acct-btn span{flex:1;color:inherit}
+.acct-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}.acct-top .btn{width:40px;height:40px;padding:0}.acct-top .h1{margin:0}
