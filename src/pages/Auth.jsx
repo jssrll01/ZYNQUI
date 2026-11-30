@@ -4,7 +4,7 @@ import { supabase } from '../supabase';
 import { useAuth } from '../auth';
 import { useToast, grad } from '../ui';
 import { when } from '../lib';
-import { ChevronRight, LogOut, Star, MessageSquare, Ticket, ShieldCheck, FileText } from 'lucide-react';
+import { ChevronRight, LogOut, Star, MessageSquare, Ticket, ShieldCheck, FileText, Info } from 'lucide-react';
 
 export function Auth({ mode }) {
   const reg = mode === 'register';
@@ -92,8 +92,9 @@ export function Account() {
         <Link to="/account/reviews" className="pf-row"><i><Star size={18} /></i><span>My reviews</span><ChevronRight size={18} /></Link>
         <Link to="/account/tickets" className="pf-row"><i><Ticket size={18} /></i><span>My tickets</span><ChevronRight size={18} /></Link>
       </div>
-      <h2 className="pf-h">Legal</h2>
+      <h2 className="pf-h">About and legal</h2>
       <div className="pf-list">
+        <Link to="/about" className="pf-row"><i><Info size={18} /></i><span>About ZYNQUI</span><ChevronRight size={18} /></Link>
         <Link to="/privacy" className="pf-row"><i><ShieldCheck size={18} /></i><span>Privacy Policy</span><ChevronRight size={18} /></Link>
         <Link to="/terms" className="pf-row"><i><FileText size={18} /></i><span>Terms of Use</span><ChevronRight size={18} /></Link>
       </div>
