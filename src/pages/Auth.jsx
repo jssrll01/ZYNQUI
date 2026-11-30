@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { supabase } from '../supabase';
 import { useAuth } from '../auth';
-import { useToast } from '../ui';
+import { useToast, grad } from '../ui';
 import { when } from '../lib';
-import { ChevronRight, LogOut, Star, MessageSquare, Ticket } from 'lucide-react';
+import { ChevronRight, LogOut, Star, MessageSquare, Ticket, ShieldCheck, FileText } from 'lucide-react';
 
 export function Auth({ mode }) {
   const reg = mode === 'register';
@@ -68,27 +68,36 @@ export function Account() {
   }, [user.id, tick]);
   const name = profile && profile.username ? profile.username : String(user.email || '').split('@')[0];
   return (
-    <div className="zq-account">
-      <section className="acct-hero">
-        <span className="av big">{(name || '?')[0].toUpperCase()}</span>
-        <b className="acct-name">@{name}</b>
-        <span className="acct-mail">{user.email}</span>
-        <div className="acct-tags">
-          {profile && profile.is_admin && <span className="badge ok">Admin</span>}
-          <span className="acct-tag">Member since {when(user.created_at)}</span>
+    <div className="zq-account pf">
+      <header className="pf-head">
+        <span className="pf-av" style={{ background: grad(name) }}>{(name || '?')[0].toUpperCase()}</span>
+        <div className="pf-id">
+          <small className="pf-k">Your profile</small>
+          <h1 className="pf-name">@{name}</h1>
+          <span className="pf-mail">{user.email}</span>
         </div>
-      </section>
+      </header>
+      <div className="pf-chips">
+        {profile && profile.is_admin && <span className="badge ok">Admin</span>}
+        <span className="pf-chip">Member since {when(user.created_at)}</span>
+      </div>
       {err && <div className="card acct-err"><span>{err}</span><button className="btn" onClick={() => setTick(tick + 1)}>Retry</button></div>}
-      <div className="acct-stats">
-        <div className="card"><Star size={18} /><b>{counts ? counts.reviews : '-'}</b><small>Reviews</small></div>
-        <div className="card"><MessageSquare size={18} /><b>{counts && counts.reviews ? avg.toFixed(1) : '-'}</b><small>Avg rating given</small></div>
-        <div className="card"><Ticket size={18} /><b>{counts ? counts.tickets : '-'}</b><small>Tickets</small></div>
+      <section className="pf-bento">
+        <Link to="/account/reviews" className="pf-tile pf-big"><Star size={18} /><b>{counts ? counts.reviews : '-'}</b><span>Reviews</span></Link>
+        <div className="pf-tile"><MessageSquare size={18} /><b>{counts && counts.reviews ? avg.toFixed(1) : '-'}</b><span>Avg rating given</span></div>
+        <Link to="/account/tickets" className="pf-tile"><Ticket size={18} /><b>{counts ? counts.tickets : '-'}</b><span>Tickets</span></Link>
+      </section>
+      <h2 className="pf-h">Activity</h2>
+      <div className="pf-list">
+        <Link to="/account/reviews" className="pf-row"><i><Star size={18} /></i><span>My reviews</span><ChevronRight size={18} /></Link>
+        <Link to="/account/tickets" className="pf-row"><i><Ticket size={18} /></i><span>My tickets</span><ChevronRight size={18} /></Link>
       </div>
-      <div className="stack acct-btns">
-        <Link to="/account/reviews" className="card acct-btn"><Star size={20} /><span>My reviews</span><ChevronRight size={18} /></Link>
-        <Link to="/account/tickets" className="card acct-btn"><Ticket size={20} /><span>My tickets</span><ChevronRight size={18} /></Link>
+      <h2 className="pf-h">Legal</h2>
+      <div className="pf-list">
+        <Link to="/privacy" className="pf-row"><i><ShieldCheck size={18} /></i><span>Privacy Policy</span><ChevronRight size={18} /></Link>
+        <Link to="/terms" className="pf-row"><i><FileText size={18} /></i><span>Terms of Use</span><ChevronRight size={18} /></Link>
       </div>
-      <button className="btn acct-out" onClick={async () => { await supabase.auth.signOut(); show('Signed out', 'ok'); }}><LogOut size={17} />Sign out</button>
+      <button className="pf-out" onClick={async () => { await supabase.auth.signOut(); show('Signed out', 'ok'); }}><LogOut size={17} />Sign out</button>
     </div>
   );
 }

@@ -45,7 +45,7 @@ function Shell() {
           <Route path="*" element={<Empty title="Page not found"><Link className="btn primary" to="/">Back to the store</Link></Empty>} />
         </Routes>
       </main>
-      <footer className="foot wrap"><span>© 2026 ZYNQUI</span><Link to="/about">About</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></footer>
+      <footer className="foot wrap"><span>© 2026 ZYNQUI</span><Link to="/about">About</Link></footer>
       <nav className="tabs">{items.map(([to, l, I]) => <NavLink key={to} to={to} end={to === '/'}><I size={21} /><span>{l}</span></NavLink>)}</nav>
     </>
   );
