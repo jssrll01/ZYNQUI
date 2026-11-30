@@ -141,3 +141,8 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
 .pf-cam{position:absolute;right:-4px;bottom:-4px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#fff;border:2px solid var(--bg)}
 .pf-avnote{font-size:11px;line-height:1.25;color:var(--muted);text-align:center;font-weight:600}
 .av-img{object-fit:cover;background:var(--line)}
+
+.foot{justify-content:center;text-align:center}
+.backbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 10px;margin-bottom:12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;color:var(--text);transition:transform .15s var(--ease),background .2s}
+.backbtn:hover{background:color-mix(in srgb,var(--a) 8%,var(--card))}
+.backbtn:active{transform:scale(.96)}
