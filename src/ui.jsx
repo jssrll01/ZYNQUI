@@ -7,7 +7,7 @@ import { cld } from './avatar';
 export const grad = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return `linear-gradient(135deg,hsl(${h} 80% 58%),hsl(${(h + 50) % 360} 80% 48%))`; };
 export function AppIcon({ app, size = 64 }) {
   const st = { width: size, height: size, borderRadius: size * 0.23, fontSize: size * 0.44 };
-  return app.logo_url && /^https:\/\//i.test(app.logo_url)
+  return app.logo_url && /^(https:\/\/|\/logos\/)/i.test(app.logo_url)
     ? <img className="appicon" src={app.logo_url} alt="" style={st} loading="lazy" />
     : <span className="appicon ph" style={{ ...st, background: grad(app.name) }}>{app.name[0]}</span>;
 }

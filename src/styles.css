@@ -152,3 +152,6 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
 .iback{flex-shrink:0;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);transition:transform .15s var(--ease),background .2s}
 .iback:hover{background:color-mix(in srgb,var(--a) 8%,var(--card))}
 .iback:active{transform:scale(.94)}
+
+/* zq-req */
+.req{color:#dc2626;font-style:normal;font-weight:800}
