@@ -155,3 +155,8 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
 
 /* zq-req */
 .req{color:#dc2626;font-style:normal;font-weight:800}
+
+/* desktop-mode fit */
+.wrap,.page,.top .wrap{min-width:0}
+.stack>*,.row-m{min-width:0}
+@media(min-width:860px){.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
