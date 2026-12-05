@@ -5,6 +5,7 @@ import { supabase } from '../supabase';
 import { useAuth } from '../auth';
 import { useApps } from './Store';
 import { Empty, useToast } from '../ui';
+import Dropdown from '../Dropdown';
 import { whenFull } from '../lib';
 
 export default function Support() {
@@ -39,7 +40,7 @@ export default function Support() {
     <>
       <h1 className="h1">Report a problem</h1>
       <form className="card form" onSubmit={submit}>
-        <label>Which app?<select value={f.app_id} onChange={(e) => setF({ ...f, app_id: e.target.value })}><option value="">General or not sure</option>{(apps || []).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+        <label>Which app?<Dropdown label="Which app" value={f.app_id} onChange={(v) => setF({ ...f, app_id: v })} options={[{ value: '', label: 'General or not sure' }].concat((apps || []).map((a) => ({ value: a.id, label: a.name })))} /></label>
         <label>Subject<input value={f.subject} maxLength={120} onChange={(e) => setF({ ...f, subject: e.target.value })} placeholder="What went wrong?" /></label>
         <label>Details<textarea rows={5} value={f.message} maxLength={2000} onChange={(e) => setF({ ...f, message: e.target.value })} placeholder="Tell us what happened and what you expected." /></label>
         <div className="actions"><button className="btn primary" disabled={busy}>{busy ? 'Sending...' : 'Submit ticket'}</button></div>
